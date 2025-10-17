@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Daftar Kegiatan Harian</h1>
+        
+        <!-- Filter dan Statistik -->
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="totalTasks">0</div>
+                    <div class="stat-label">Total Tugas</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="completedTasks">0</div>
+                    <div class="stat-label">Selesai</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="remainingTasks">0</div>
+                    <div class="stat-label">Tersisa</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Input -->
+        <form id="itemForm" method="post">
+            <div class="input-group">
+                <input type="text" id="itemInput" placeholder="Tambahkan tugas baru...">
+                <button type="submit" id="addBtn">
+                    <span class="btn-icon">➕</span>
+                    <span class="btn-text">Tambah</span>
+                </button>
+            </div>
+            <span id="errorMessage"></span>
+        </form>
+
+        <!-- Filter Buttons -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">
+                <span>📋</span> Semua
+            </button>
+            <button class="filter-btn" data-filter="active">
+                <span>⏳</span> Aktif
+            </button>
+            <button class="filter-btn" data-filter="completed">
+                <span>✅</span> Selesai
+            </button>
+        </div>
+
+        <!-- To-do List -->
+        <ul id="daftar"></ul>
+
+        <!-- Actions Footer -->
+        <div class="actions-footer">
+            <button id="clearCompleted" class="action-btn">
+                <span>🗑️</span> Hapus Selesai
+            </button>
+            <button id="clearAll" class="action-btn danger">
+                <span>⚠️</span> Hapus Semua
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
